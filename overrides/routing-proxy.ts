@@ -636,6 +636,12 @@ export const PROXY_EXCLUDE_ENTRIES: readonly RoutingExclusionOverride[] = [
   {
     target: "proxy",
     kind: "DOMAIN-SUFFIX",
+    value: "cdn-apple.com",
+    rationale: "Apple system and App Store CDN handled directly",
+  },
+  {
+    target: "proxy",
+    kind: "DOMAIN-SUFFIX",
     value: "icloud-content.com",
     rationale: "Apple iCloud CN storage handled directly",
   },

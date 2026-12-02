@@ -53,6 +53,7 @@ export const SHARED_INFRA_ROOTS: readonly SharedInfraRootEntry[] = [
   { domain: "icloud.com", rationale: "Core Apple iCloud synchronization" },
   { domain: "mzstatic.com", rationale: "App Store and Apple Media static CDN" },
   { domain: "aaplimg.com", rationale: "Apple image and content delivery domain" },
+  { domain: "cdn-apple.com", rationale: "Shared Apple system and App Store CDN" },
   { domain: "vercel.app", rationale: "Shared Vercel deployment hosting" },
   { domain: "netlify.app", rationale: "Shared Netlify deployment hosting" },
   { domain: "pages.dev", rationale: "Shared Cloudflare Pages hosting" },
@@ -1683,10 +1684,12 @@ export const CLEAN_STREAMING_EXCLUSION_SPECS = [
   ["joox.com", "Overseas edition of domestic music streaming belongs in Proxy.list"],
 ] as const;
 
-export const AI_EXCLUDE_ENTRIES: readonly RoutingExclusionOverride[] =
-  CLEAN_STREAMING_EXCLUSION_SPECS.map(([value, rationale]) => ({
-    target: "ai",
-    kind: "DOMAIN-SUFFIX",
-    value,
-    rationale,
-  }));
+export const AI_EXCLUDE_ENTRIES: readonly RoutingExclusionOverride[] = [
+  ...CLEAN_STREAMING_EXCLUSION_SPECS,
+  ["cdn-apple.com", "Apple system and App Store CDN is not an AI endpoint"],
+].map(([value, rationale]) => ({
+  target: "ai",
+  kind: "DOMAIN-SUFFIX",
+  value,
+  rationale,
+}));

@@ -170,6 +170,10 @@
       "rationale": "Apple image and content delivery domain"
     },
     {
+      "domain": "cdn-apple.com",
+      "rationale": "Shared Apple system and App Store CDN"
+    },
+    {
       "domain": "vercel.app",
       "rationale": "Shared Vercel deployment hosting"
     },
@@ -3416,9 +3420,9 @@
     },
     {
       "target": "direct",
-      "kind": "DOMAIN",
-      "value": "updates-http.cdn-apple.com",
-      "rationale": "Apple OS delta update CDN"
+      "kind": "DOMAIN-SUFFIX",
+      "value": "cdn-apple.com",
+      "rationale": "User-reported Apple system and App Store CDN belongs in Direct.list"
     },
     {
       "target": "direct",
@@ -5194,6 +5198,12 @@
       "rationale": "Overseas edition of domestic music streaming belongs in Proxy.list"
     },
     {
+      "target": "ai",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "cdn-apple.com",
+      "rationale": "Apple system and App Store CDN is not an AI endpoint"
+    },
+    {
       "target": "payment",
       "kind": "DOMAIN-SUFFIX",
       "value": "netflix.com",
@@ -6212,6 +6222,12 @@
       "kind": "DOMAIN-SUFFIX",
       "value": "aaplimg.com",
       "rationale": "Apple image CDN handled directly"
+    },
+    {
+      "target": "proxy",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "cdn-apple.com",
+      "rationale": "Apple system and App Store CDN handled directly"
     },
     {
       "target": "proxy",

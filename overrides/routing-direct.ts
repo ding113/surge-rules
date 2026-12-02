@@ -216,9 +216,9 @@ export const DIRECT_FORCE_ENTRIES: readonly RoutingRuleOverride[] = [
   },
   {
     target: "direct",
-    kind: "DOMAIN",
-    value: "updates-http.cdn-apple.com",
-    rationale: "Apple OS delta update CDN",
+    kind: "DOMAIN-SUFFIX",
+    value: "cdn-apple.com",
+    rationale: "User-reported Apple system and App Store CDN belongs in Direct.list",
   },
   {
     target: "direct",
