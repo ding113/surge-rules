@@ -143,10 +143,15 @@ export const TELEMETRY_FORCE_ENTRIES: readonly RoutingRuleOverride[] = [
   },
 ];
 
-export const TELEMETRY_EXCLUDE_ENTRIES: readonly RoutingExclusionOverride[] =
-  CLEAN_STREAMING_EXCLUSION_SPECS.map(([value, rationale]) => ({
-    target: "telemetry",
-    kind: "DOMAIN-SUFFIX",
-    value,
-    rationale,
-  }));
+export const TELEMETRY_EXCLUDE_ENTRIES: readonly RoutingExclusionOverride[] = [
+  ...CLEAN_STREAMING_EXCLUSION_SPECS,
+  [
+    "paypalbeacon.com",
+    "metacubex category-telemetry contains the PayPal checkout risk beacon, which belongs in Payment",
+  ],
+].map(([value, rationale]) => ({
+  target: "telemetry",
+  kind: "DOMAIN-SUFFIX",
+  value,
+  rationale,
+}));

@@ -5204,6 +5204,48 @@
       "rationale": "Apple system and App Store CDN is not an AI endpoint"
     },
     {
+      "target": "ai",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "paypal.com",
+      "rationale": "viewer12_overseas_ai includes the PayPal checkout domain, which belongs in Payment"
+    },
+    {
+      "target": "ai",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "paypal.me",
+      "rationale": "viewer12_overseas_ai includes PayPal payment links, which belong in Payment"
+    },
+    {
+      "target": "ai",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "paypalobjects.com",
+      "rationale": "viewer12_overseas_ai includes PayPal checkout assets, which belong in Payment"
+    },
+    {
+      "target": "ai",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "stripe.com",
+      "rationale": "viewer12_overseas_ai includes the Stripe checkout domain, which belongs in Payment"
+    },
+    {
+      "target": "ai",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "payments.google.com",
+      "rationale": "viewer12_overseas_ai includes Google Payments checkout, which belongs in Payment"
+    },
+    {
+      "target": "ai",
+      "kind": "DOMAIN-KEYWORD",
+      "value": "paypal",
+      "rationale": "The viewer12_overseas_ai keyword matches www.paypal.com checkout, which belongs in Payment"
+    },
+    {
+      "target": "ai",
+      "kind": "DOMAIN-KEYWORD",
+      "value": "stripe",
+      "rationale": "The viewer12_overseas_ai keyword matches api.stripe.com and m.stripe.network, which belong in Payment"
+    },
+    {
       "target": "payment",
       "kind": "DOMAIN-SUFFIX",
       "value": "netflix.com",
@@ -5814,6 +5856,12 @@
       "kind": "DOMAIN-SUFFIX",
       "value": "joox.com",
       "rationale": "Overseas edition of domestic music streaming belongs in Proxy.list"
+    },
+    {
+      "target": "telemetry",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "paypalbeacon.com",
+      "rationale": "metacubex category-telemetry contains the PayPal checkout risk beacon, which belongs in Payment"
     },
     {
       "target": "direct",

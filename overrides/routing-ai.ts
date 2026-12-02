@@ -1685,11 +1685,46 @@ export const CLEAN_STREAMING_EXCLUSION_SPECS = [
 ] as const;
 
 export const AI_EXCLUDE_ENTRIES: readonly RoutingExclusionOverride[] = [
-  ...CLEAN_STREAMING_EXCLUSION_SPECS,
-  ["cdn-apple.com", "Apple system and App Store CDN is not an AI endpoint"],
-].map(([value, rationale]) => ({
-  target: "ai",
-  kind: "DOMAIN-SUFFIX",
-  value,
-  rationale,
-}));
+  ...[
+    ...CLEAN_STREAMING_EXCLUSION_SPECS,
+    ["cdn-apple.com", "Apple system and App Store CDN is not an AI endpoint"],
+    [
+      "paypal.com",
+      "viewer12_overseas_ai includes the PayPal checkout domain, which belongs in Payment",
+    ],
+    ["paypal.me", "viewer12_overseas_ai includes PayPal payment links, which belong in Payment"],
+    [
+      "paypalobjects.com",
+      "viewer12_overseas_ai includes PayPal checkout assets, which belong in Payment",
+    ],
+    [
+      "stripe.com",
+      "viewer12_overseas_ai includes the Stripe checkout domain, which belongs in Payment",
+    ],
+    [
+      "payments.google.com",
+      "viewer12_overseas_ai includes Google Payments checkout, which belongs in Payment",
+    ],
+  ].map(
+    ([value, rationale]): RoutingExclusionOverride => ({
+      target: "ai",
+      kind: "DOMAIN-SUFFIX",
+      value,
+      rationale,
+    }),
+  ),
+  {
+    target: "ai",
+    kind: "DOMAIN-KEYWORD",
+    value: "paypal",
+    rationale:
+      "The viewer12_overseas_ai keyword matches www.paypal.com checkout, which belongs in Payment",
+  },
+  {
+    target: "ai",
+    kind: "DOMAIN-KEYWORD",
+    value: "stripe",
+    rationale:
+      "The viewer12_overseas_ai keyword matches api.stripe.com and m.stripe.network, which belong in Payment",
+  },
+];
