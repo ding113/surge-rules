@@ -6254,6 +6254,54 @@
       "rationale": "Open global .top gTLD is widely used by overseas services; avoid blanket Direct.list hijacking while domestic .top hosts fall back to GeoIP CN"
     },
     {
+      "target": "direct",
+      "kind": "IP-CIDR",
+      "value": "192.200.0.0/24",
+      "rationale": "Keep Tailscale control-plane and login traffic out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "IP-CIDR6",
+      "value": "2606:b740:49::/48",
+      "rationale": "Keep Tailscale control-plane and login traffic out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "IP-CIDR",
+      "value": "199.165.136.0/24",
+      "rationale": "Keep Tailscale log uploads out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "IP-CIDR6",
+      "value": "2606:b740:1::/48",
+      "rationale": "Keep Tailscale log uploads out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "IP-CIDR",
+      "value": "100.64.0.0/10",
+      "rationale": "Keep Tailscale mesh peer traffic out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "IP-CIDR6",
+      "value": "fd7a:115c:a1e0::/48",
+      "rationale": "Keep Tailscale mesh peer traffic out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "IP-CIDR",
+      "value": "100.100.100.100/32",
+      "rationale": "Keep queries to the Tailscale MagicDNS resolver out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "IP-CIDR6",
+      "value": "fd7a:115c:a1e0::53/128",
+      "rationale": "Keep queries to the Tailscale MagicDNS resolver out of Direct.list"
+    },
+    {
       "target": "proxy",
       "kind": "DOMAIN-SUFFIX",
       "value": "cn",
