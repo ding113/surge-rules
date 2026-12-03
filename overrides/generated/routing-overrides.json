@@ -6302,6 +6302,576 @@
       "rationale": "Keep queries to the Tailscale MagicDNS resolver out of Direct.list"
     },
     {
+      "target": "direct",
+      "kind": "PROCESS-NAME",
+      "value": "tailscaled",
+      "rationale": "Do not force all connections from the Tailscale daemon through Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "controlplane.tailscale.com",
+      "rationale": "Keep Tailscale control-plane connections out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp1f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp1g.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp1h.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp1i.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp1j.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp1k.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp2d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp2e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp2f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp3e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp3f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp3g.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp3h.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp4f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp4g.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp4h.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp4i.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp4j.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp4k.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp4l.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp5e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp5f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp5g.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp6b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp6c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp6d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp7e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp7f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp7g.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp7h.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp8e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp8f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp8g.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp9d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp9e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp9f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp10b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp10c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp10d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp11e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp11f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp11g.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp12d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp12e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp12f.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp13b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp13c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp13d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp14b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp14c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp14d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp14e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp15b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp15c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp15d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp16b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp16c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp16d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp17b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp17c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp17d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp18b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp18c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp18d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp19b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp19c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp19d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp20b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp20c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp20d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp21b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp21c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp21d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp22b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp22c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp22d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp23b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp23c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp23d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp25b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp25c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp25d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp26b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp26c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp26d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp27b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp27c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp27d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp27e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp28b.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp28c.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp28d.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
+      "target": "direct",
+      "kind": "DOMAIN",
+      "value": "derp28e.tailscale.com",
+      "rationale": "Keep connections to this Tailscale DERP relay out of Direct.list"
+    },
+    {
       "target": "proxy",
       "kind": "DOMAIN-SUFFIX",
       "value": "cn",
