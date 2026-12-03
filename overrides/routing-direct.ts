@@ -690,6 +690,12 @@ export const DIRECT_EXCLUDE_ENTRIES: readonly RoutingExclusionOverride[] = [
   {
     target: "direct",
     kind: "DOMAIN-SUFFIX",
+    value: "itunes.apple.com",
+    rationale: "Upstream Direct rules misclassify itunes.apple.com and its unforced subdomains",
+  },
+  {
+    target: "direct",
+    kind: "DOMAIN-SUFFIX",
     value: "tiktok.com",
     rationale: "TikTok overseas service must never match Direct.list",
   },
