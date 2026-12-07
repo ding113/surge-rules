@@ -1270,7 +1270,7 @@ proptest! {
 
     #[test]
     fn prop_extended_matching_monotonicity(
-        root in arb_domain(),
+        root in arb_domain().prop_filter("AI filters .cn domains", |root| !root.ends_with(".cn")),
         sub in "[a-z]{2,6}",
         proxy_has_ancestor in any::<bool>(),
     ) {
@@ -1370,6 +1370,38 @@ proptest! {
         } else {
             prop_assert!(!compiled.ai_text.lines().any(|l| l.trim() == expected_line));
         }
+    }
+}
+
+#[test]
+fn ai_filters_cn_suffix_and_extended_child() {
+    let source = ParsedRoutingSource {
+        source_id: "ai".to_string(),
+        target: RoutingTarget::Ai,
+        lineage: "ai".to_string(),
+        weight: 95,
+        strict_cn_cidr_guard: false,
+        rules: vec![
+            rule(RoutingRuleKind::DomainSuffix, "aa.cn", false),
+            rule(RoutingRuleKind::Domain, "sub.aa.cn", true),
+        ],
+    };
+    let compiled = compile_routing(
+        &[source],
+        &RoutingOverrides::empty(),
+        &AdblockOverrides::empty(),
+        RoutingSourceCounts::default(),
+    );
+
+    for domain in ["aa.cn", "sub.aa.cn"] {
+        assert!(
+            !compiled
+                .ai_text
+                .lines()
+                .any(|line| line.split(',').nth(1) == Some(domain)),
+            "AI.list retained {domain}: {}",
+            compiled.ai_text
+        );
     }
 }
 
