@@ -1151,13 +1151,6 @@ export const AI_FORCE_ENTRIES: readonly RoutingRuleOverride[] = [
   {
     target: "ai",
     kind: "DOMAIN-SUFFIX",
-    value: "kagi.com",
-    extendedMatching: true,
-    rationale: "Kagi search and Assistant",
-  },
-  {
-    target: "ai",
-    kind: "DOMAIN-SUFFIX",
     value: "augmentcode.com",
     extendedMatching: true,
     rationale: "Augment Code AI coding platform",
@@ -1687,6 +1680,10 @@ export const CLEAN_STREAMING_EXCLUSION_SPECS = [
 export const AI_EXCLUDE_ENTRIES: readonly RoutingExclusionOverride[] = [
   ...[
     ...CLEAN_STREAMING_EXCLUSION_SPECS,
+    [
+      "kagi.com",
+      "Kagi is a search engine reachable worldwide; Ding asked to move it from AI to Proxy",
+    ],
     ["cdn-apple.com", "Apple system and App Store CDN is not an AI endpoint"],
     [
       "paypal.com",

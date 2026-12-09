@@ -1393,13 +1393,6 @@
     {
       "target": "ai",
       "kind": "DOMAIN-SUFFIX",
-      "value": "kagi.com",
-      "extendedMatching": true,
-      "rationale": "Kagi search and Assistant"
-    },
-    {
-      "target": "ai",
-      "kind": "DOMAIN-SUFFIX",
       "value": "augmentcode.com",
       "extendedMatching": true,
       "rationale": "Augment Code AI coding platform"
@@ -3883,6 +3876,13 @@
     {
       "target": "proxy",
       "kind": "DOMAIN-SUFFIX",
+      "value": "kagi.com",
+      "extendedMatching": true,
+      "rationale": "Kagi search engine, moved from AI to Proxy per Ding"
+    },
+    {
+      "target": "proxy",
+      "kind": "DOMAIN-SUFFIX",
       "value": "google.com",
       "extendedMatching": true,
       "rationale": "Google search, workspace, maps, and identity services"
@@ -5196,6 +5196,12 @@
       "kind": "DOMAIN-SUFFIX",
       "value": "joox.com",
       "rationale": "Overseas edition of domestic music streaming belongs in Proxy.list"
+    },
+    {
+      "target": "ai",
+      "kind": "DOMAIN-SUFFIX",
+      "value": "kagi.com",
+      "rationale": "Kagi is a search engine reachable worldwide; Ding asked to move it from AI to Proxy"
     },
     {
       "target": "ai",

@@ -5,6 +5,13 @@ import type { RoutingExclusionOverride, RoutingRuleOverride } from "./routing-sc
  * for dist/Proxy.list (which also inherits 100% of compiled AI.list, Payment.list, and Telemetry.list rules).
  */
 export const PROXY_FORCE_ENTRIES: readonly RoutingRuleOverride[] = [
+  {
+    target: "proxy",
+    kind: "DOMAIN-SUFFIX",
+    value: "kagi.com",
+    extendedMatching: true,
+    rationale: "Kagi search engine, moved from AI to Proxy per Ding",
+  },
   // Google Core & Scholar
   {
     target: "proxy",
