@@ -106,7 +106,7 @@ impl DualStackTrieBuilder {
     }
 
     /// Collapses `(Empty, Empty) -> Empty` and `(Record(r), Record(r)) -> Record(r)` bottom-up.
-    fn compress_edge(
+    fn compress_edge<const SHARE_SUBTREES: bool>(
         &mut self,
         edge: Edge,
         memo: &mut FxHashMap<u32, Edge>,
@@ -119,15 +119,16 @@ impl DualStackTrieBuilder {
             return cached;
         }
         let raw = self.nodes[idx as usize];
-        let l = self.compress_edge(raw.left, memo, subtrees);
-        let r = self.compress_edge(raw.right, memo, subtrees);
+        let l = self.compress_edge::<SHARE_SUBTREES>(raw.left, memo, subtrees);
+        let r = self.compress_edge::<SHARE_SUBTREES>(raw.right, memo, subtrees);
         self.nodes[idx as usize] = BuilderNode { left: l, right: r };
 
         let collapsed = match (l, r) {
             (Edge::Empty, Edge::Empty) => Edge::Empty,
             (Edge::Record(a), Edge::Record(b)) if a == b => Edge::Record(a),
             // Equal ordered children give identical lookups for every remaining bit string.
-            _ => Edge::Node(*subtrees.entry((l, r)).or_insert(idx)),
+            _ if SHARE_SUBTREES => Edge::Node(*subtrees.entry((l, r)).or_insert(idx)),
+            _ => Edge::Node(idx),
         };
         memo.insert(idx, collapsed);
         collapsed
@@ -173,7 +174,7 @@ impl DualStackTrieBuilder {
     }
 }
 
-fn build_dual_stack_tree(
+fn build_dual_stack_tree<const SHARE_SUBTREES: bool>(
     v4_spans: &[OutputSpanV4<u32>],
     v6_spans: &[OutputSpanV6<u32>],
 ) -> Vec<(Edge, Edge)> {
@@ -199,7 +200,8 @@ fn build_dual_stack_tree(
 
     // 3. Compress IPv4 subtree first, then mount at BOTH `::/96` (`0`) and `::ffff:0:0/96` (`0xffff`)
     let mut v4_memo = FxHashMap::default();
-    let v4_compressed = builder.compress_edge(v4_root, &mut v4_memo, &mut FxHashMap::default());
+    let v4_compressed =
+        builder.compress_edge::<SHARE_SUBTREES>(v4_root, &mut v4_memo, &mut FxHashMap::default());
     if v4_compressed != Edge::Empty {
         v6_root = builder.set_subtree_at_path(v6_root, 0, 96, v4_compressed);
         v6_root = builder.set_subtree_at_path(v6_root, 0xFFFF, 96, v4_compressed);
@@ -209,7 +211,8 @@ fn build_dual_stack_tree(
     if let Edge::Node(v4_idx) = v4_compressed {
         v6_memo.insert(v4_idx, v4_compressed);
     }
-    let v6_compressed = builder.compress_edge(v6_root, &mut v6_memo, &mut FxHashMap::default());
+    let v6_compressed =
+        builder.compress_edge::<SHARE_SUBTREES>(v6_root, &mut v6_memo, &mut FxHashMap::default());
     builder.linearize_preorder(v6_compressed)
 }
 
@@ -564,7 +567,7 @@ pub fn write_geo_mmdb(
         })
         .collect();
 
-    let tree_nodes = build_dual_stack_tree(&remap_v4, &remap_v6);
+    let tree_nodes = build_dual_stack_tree::<true>(&remap_v4, &remap_v6);
     let mut enc = DataEncoder::new();
 
     // Pre-build `continent` and `country` maps per ISO so all records share pointers
@@ -724,7 +727,7 @@ pub fn write_country_only_mmdb(
         }
     }
 
-    let tree_nodes = build_dual_stack_tree(&coalesce_v4, &coalesce_v6);
+    let tree_nodes = build_dual_stack_tree::<true>(&coalesce_v4, &coalesce_v6);
     let mut enc = DataEncoder::new();
     let mut root_ids = Vec::with_capacity(compact_isos.len());
     for &iso in &compact_isos {
@@ -829,7 +832,7 @@ pub fn write_asn_mmdb(
         })
         .collect();
 
-    let tree_nodes = build_dual_stack_tree(&remap_v4, &remap_v6);
+    let tree_nodes = build_dual_stack_tree::<true>(&remap_v4, &remap_v6);
     let mut enc = DataEncoder::new();
     let mut root_ids = Vec::with_capacity(compact_records.len());
 
@@ -1231,4 +1234,92 @@ fn finalize_mmdb_file(
         record_size,
         unique_records,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::verify::lookup_opt;
+    use maxminddb::Reader;
+    use serde_json::{Value, json};
+    use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
+
+    #[test]
+    fn ordered_subtree_sharing_preserves_dual_stack_lookups() -> Result<()> {
+        let base4 = u32::from(Ipv4Addr::new(192, 0, 2, 0));
+        let base6 = u128::from("2001:db8::".parse::<Ipv6Addr>()?);
+        // Two identical branches, then their mirror. The unaligned ends also leave holes.
+        let ranges = [
+            (0u32, 2, 0),
+            (4, 7, 1),
+            (8, 10, 0),
+            (12, 15, 1),
+            (16, 19, 1),
+            (21, 23, 0),
+        ];
+        let v4 = ranges.map(|(start, end, record_id)| OutputSpanV4 {
+            start: base4 + start,
+            end: base4 + end,
+            record_id,
+        });
+        let v6 = ranges.map(|(start, end, record_id)| OutputSpanV6 {
+            start: base6 + u128::from(start),
+            end: base6 + u128::from(end),
+            record_id: 1 - record_id,
+        });
+        let mut enc = DataEncoder::new();
+        let offsets = ["first", "second"].map(|label| {
+            let value = enc.str_val(label);
+            let record = enc.map_val(vec![("label", value)]);
+            enc.emit_top_level_record(record)
+        });
+        let dir = tempfile::tempdir()?;
+        let encode = |name: &str, tree: Vec<(Edge, Edge)>| -> Result<_> {
+            let path = dir.path().join(name);
+            finalize_mmdb_file(
+                &path,
+                "Test",
+                "Test",
+                None,
+                &["en"],
+                1,
+                &tree,
+                &offsets,
+                &enc.buf,
+                offsets.len(),
+            )?;
+            Ok(Reader::open_readfile(path)?)
+        };
+        let shared = encode("shared.mmdb", build_dual_stack_tree::<true>(&v4, &v6))?;
+        let control = encode("control.mmdb", build_dual_stack_tree::<false>(&v4, &v6))?;
+        assert!(shared.metadata.node_count < control.metadata.node_count);
+
+        // Exhaust both fixture windows including their immediate uncovered neighbors.
+        for step in 0..=25u32 {
+            let ip4 = Ipv4Addr::from(base4 - 1 + step);
+            let ip6 = Ipv6Addr::from(base6 - 1 + u128::from(step));
+            let hit = ranges
+                .iter()
+                .find(|&&(start, end, _)| (start + 1..=end + 1).contains(&step));
+            for (ip, native_v6) in [
+                (IpAddr::V4(ip4), false),
+                (ip4.to_ipv6_mapped().into(), false),
+                (ip4.to_ipv6_compatible().into(), false),
+                (ip6.into(), true),
+            ] {
+                let expected = hit.map(|&(_, _, id)| {
+                    let label = ["first", "second"][(id as usize) ^ usize::from(native_v6)];
+                    json!({"label": label})
+                });
+                let baseline: Option<Value> = lookup_opt(&control, ip)?;
+                assert_eq!(baseline, expected, "control lookup for {ip}");
+                assert_eq!(
+                    lookup_opt::<Value, _>(&shared, ip)?,
+                    baseline,
+                    "shared lookup for {ip}"
+                );
+            }
+        }
+        Ok(())
+    }
 }

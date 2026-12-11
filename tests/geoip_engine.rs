@@ -734,22 +734,8 @@ fn country_only_mmdb_coalesces_adjacent_spans_and_omits_non_country_fields() {
     ];
 
     let tmp = TempDir::new().unwrap();
-    let country_path = tmp.path().join("Country.mmdb");
     let country_only_path = tmp.path().join("Country-only.mmdb");
 
-    let country_stats = write_geo_mmdb(
-        &country_path,
-        "GeoLite2-City",
-        "Test Full",
-        "测试全量",
-        1_763_000_000,
-        &records,
-        &v4_spans,
-        &[],
-        &strings,
-        &metadata,
-    )
-    .unwrap();
     let country_only_stats = write_country_only_mmdb(
         &country_only_path,
         1_763_000_000,
@@ -761,12 +747,6 @@ fn country_only_mmdb_coalesces_adjacent_spans_and_omits_non_country_fields() {
     .unwrap();
 
     assert_eq!(country_only_stats.unique_records, 1);
-    assert!(
-        country_only_stats.node_count < country_stats.node_count,
-        "expected coalesced Country-only nodes ({}) < Country nodes ({})",
-        country_only_stats.node_count,
-        country_stats.node_count
-    );
 
     let reader = maxminddb::Reader::open_readfile(&country_only_path).unwrap();
     let anycast_hit: Option<serde_json::Value> =
@@ -774,7 +754,10 @@ fn country_only_mmdb_coalesces_adjacent_spans_and_omits_non_country_fields() {
     assert!(anycast_hit.is_none());
 
     for ip in [Ipv4Addr::new(223, 5, 4, 1), Ipv4Addr::new(223, 5, 5, 1)] {
-        let doc: serde_json::Value = lookup_opt(&reader, IpAddr::V4(ip)).unwrap().unwrap();
+        let (doc, prefix) = reader
+            .lookup_prefix::<serde_json::Value>(IpAddr::V4(ip))
+            .unwrap();
+        assert_eq!(prefix, 23);
         let obj = doc.as_object().unwrap();
         assert_eq!(obj.len(), 1);
         assert!(obj.contains_key("country"));

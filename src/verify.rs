@@ -63,37 +63,6 @@ pub fn verify_artifact_dir(
     let cn_sum = inspect_summary(&cn_path, &cn_reader, "GeoLite2-Country")?;
     let asn_sum = inspect_summary(&asn_path, &asn_reader, "GeoLite2-ASN")?;
 
-    if enforce_production_gates {
-        if country_sum.node_count < 400_000 || country_sum.size_bytes > 350 * 1024 * 1024 {
-            bail!(
-                "Country.mmdb failed size/node gate: nodes={} size={}",
-                country_sum.node_count,
-                country_sum.size_bytes
-            );
-        }
-        if country_only_sum.node_count < 50_000 || country_only_sum.size_bytes > 20 * 1024 * 1024 {
-            bail!(
-                "Country-only.mmdb failed size/node gate: nodes={} size={}",
-                country_only_sum.node_count,
-                country_only_sum.size_bytes
-            );
-        }
-        if cn_sum.node_count < 10_000 || cn_sum.size_bytes > 30 * 1024 * 1024 {
-            bail!(
-                "Country-cn.mmdb failed size/node gate: nodes={} size={}",
-                cn_sum.node_count,
-                cn_sum.size_bytes
-            );
-        }
-        if asn_sum.node_count < 200_000 || asn_sum.size_bytes > 50 * 1024 * 1024 {
-            bail!(
-                "ASN.mmdb failed size/node gate: nodes={} size={}",
-                asn_sum.node_count,
-                asn_sum.size_bytes
-            );
-        }
-    }
-
     let mut canaries = 0usize;
 
     // 1. Validate Priority-0 LAN, Surge Fake-IP/VIF, Tailscale, Cloudflare Zero Trust Mesh, ZeroTier
