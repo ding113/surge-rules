@@ -106,7 +106,12 @@ impl DualStackTrieBuilder {
     }
 
     /// Collapses `(Empty, Empty) -> Empty` and `(Record(r), Record(r)) -> Record(r)` bottom-up.
-    fn compress_edge(&mut self, edge: Edge, memo: &mut FxHashMap<u32, Edge>) -> Edge {
+    fn compress_edge(
+        &mut self,
+        edge: Edge,
+        memo: &mut FxHashMap<u32, Edge>,
+        subtrees: &mut FxHashMap<(Edge, Edge), u32>,
+    ) -> Edge {
         let Edge::Node(idx) = edge else {
             return edge;
         };
@@ -114,14 +119,15 @@ impl DualStackTrieBuilder {
             return cached;
         }
         let raw = self.nodes[idx as usize];
-        let l = self.compress_edge(raw.left, memo);
-        let r = self.compress_edge(raw.right, memo);
+        let l = self.compress_edge(raw.left, memo, subtrees);
+        let r = self.compress_edge(raw.right, memo, subtrees);
         self.nodes[idx as usize] = BuilderNode { left: l, right: r };
 
         let collapsed = match (l, r) {
             (Edge::Empty, Edge::Empty) => Edge::Empty,
             (Edge::Record(a), Edge::Record(b)) if a == b => Edge::Record(a),
-            _ => Edge::Node(idx),
+            // Equal ordered children give identical lookups for every remaining bit string.
+            _ => Edge::Node(*subtrees.entry((l, r)).or_insert(idx)),
         };
         memo.insert(idx, collapsed);
         collapsed
@@ -193,7 +199,7 @@ fn build_dual_stack_tree(
 
     // 3. Compress IPv4 subtree first, then mount at BOTH `::/96` (`0`) and `::ffff:0:0/96` (`0xffff`)
     let mut v4_memo = FxHashMap::default();
-    let v4_compressed = builder.compress_edge(v4_root, &mut v4_memo);
+    let v4_compressed = builder.compress_edge(v4_root, &mut v4_memo, &mut FxHashMap::default());
     if v4_compressed != Edge::Empty {
         v6_root = builder.set_subtree_at_path(v6_root, 0, 96, v4_compressed);
         v6_root = builder.set_subtree_at_path(v6_root, 0xFFFF, 96, v4_compressed);
@@ -203,7 +209,7 @@ fn build_dual_stack_tree(
     if let Edge::Node(v4_idx) = v4_compressed {
         v6_memo.insert(v4_idx, v4_compressed);
     }
-    let v6_compressed = builder.compress_edge(v6_root, &mut v6_memo);
+    let v6_compressed = builder.compress_edge(v6_root, &mut v6_memo, &mut FxHashMap::default());
     builder.linearize_preorder(v6_compressed)
 }
 
