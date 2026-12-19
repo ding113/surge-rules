@@ -1,7 +1,7 @@
-# surge-rules (`release-20261219-0317`)
+# surge-rules (`release-20261219-0417`)
 
-- 最新更新（北京时间）：`2026-12-19 11:17`
-- 构建时间（UTC）：`2026-12-19T03:17:35Z`
+- 最新更新（北京时间）：`2026-12-19 12:17`
+- 构建时间（UTC）：`2026-12-19T04:17:31Z`
 - 源码提交：[`3cb83c1`](https://github.com/ding113/surge-rules/commit/3cb83c1529f299919f2e3b80edc3b9b619376c61)
 - 最新 Release：[https://github.com/ding113/surge-rules/releases/latest](https://github.com/ding113/surge-rules/releases/latest)
 - Cloudflare 镜像：[https://rule-set.ygxz.de](https://rule-set.ygxz.de)
@@ -12,18 +12,18 @@
 
 | 文件 | 规模 | 大小 | SHA-256 |
 | :--- | :--- | ---: | :--- |
-| [`Country.mmdb`](https://rule-set.ygxz.de/Country.mmdb) | IPv4 17724510 / IPv6 23883049 段 | 279.59 MiB | `5806632d109bb5576124a30278f0523772740048d65614cfb018e803d5499a1c` |
-| [`Country-only.mmdb`](https://rule-set.ygxz.de/Country-only.mmdb) | 845623 节点 | 4.85 MiB | `21fee0bc9240498fe631abc6420464e4b6c8820a7f3141923345e85208eefb63` |
-| [`Country-cn.mmdb`](https://rule-set.ygxz.de/Country-cn.mmdb) | IPv4 826378 / IPv6 804436 段 | 6.78 MiB | `6c1f4766ef969a72dea362ea37173db1e0da515246f2f9c40009f42395e080b9` |
-| [`ASN.mmdb`](https://rule-set.ygxz.de/ASN.mmdb) | 1562546 节点 | 13.02 MiB | `8bebe4d3ee7031244fb748dbb518912cd776bfe179d1a9ff26cf277375e47eac` |
+| [`Country.mmdb`](https://rule-set.ygxz.de/Country.mmdb) | IPv4 17724529 / IPv6 23882819 段 | 279.59 MiB | `2e3842e002d1adcca5babfa452ea0fbb68c629ecfff13607cdf50c8489735ffd` |
+| [`Country-only.mmdb`](https://rule-set.ygxz.de/Country-only.mmdb) | 845592 节点 | 4.85 MiB | `7d2b110331375d4401902bc0a19559ba483f5facfbaf856fbed7b23079c1bae3` |
+| [`Country-cn.mmdb`](https://rule-set.ygxz.de/Country-cn.mmdb) | IPv4 826385 / IPv6 804433 段 | 6.78 MiB | `09bfb8baf236bc1c7b978ad44c125760d6edd594b2099fa37b2ecbd6243538c3` |
+| [`ASN.mmdb`](https://rule-set.ygxz.de/ASN.mmdb) | 1562554 节点 | 13.02 MiB | `5f21f39925182250f2c805535c0319dc09684768c25904ef40db78c242d32084` |
 
 ## 去广告与隐私（287/287 源）
 
 | 文件 | 规模 | 大小 | SHA-256 |
 | :--- | :--- | ---: | :--- |
 | [`Adblock.sgmodule`](https://rule-set.ygxz.de/Adblock.sgmodule) | 650 脚本 / 1834 MITM | 697.59 KiB | `b7c774ac0d08457842305817275e77f5666f784f2dbb1881a1af0d4e38034fc1` |
-| [`Adblock.list`](https://rule-set.ygxz.de/Adblock.list) | 3414778 条 | 98.55 MiB | `7e6814d7c983d94e0eea16385e86998019efceec8c6249e21c51c62e3a40801a` |
-| [`Privacy.list`](https://rule-set.ygxz.de/Privacy.list) | 455984 条 | 18.23 MiB | `2d9fc5ea3ca7b010bf827e1d1f82c8373c13de38e9e3607db6b249bef654eb4d` |
+| [`Adblock.list`](https://rule-set.ygxz.de/Adblock.list) | 3414794 条 | 98.55 MiB | `c332c494b99cd5fa9088d851d3044ec7740bb126c307868cb851025d39e59b91` |
+| [`Privacy.list`](https://rule-set.ygxz.de/Privacy.list) | 455986 条 | 18.23 MiB | `902c769e6dda256ade1354831132b2c3b0ac375e02f5ccc674436e0980629201` |
 
 ## 分流规则（299/299 源）
 
