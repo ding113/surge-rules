@@ -343,6 +343,37 @@ export const AI_FORCE_ENTRIES: readonly RoutingRuleOverride[] = [
     value: "Claude Helper",
     rationale: "Anthropic Claude macOS helper process",
   },
+  {
+    target: "ai",
+    kind: "DOMAIN-SUFFIX",
+    value: "intercomassets.com",
+    extendedMatching: true,
+    rationale:
+      "Intercom asset CDN used by Claude support widget; Ding asked to add it to AI from the Claude routing list tweet",
+  },
+  {
+    target: "ai",
+    kind: "DOMAIN-SUFFIX",
+    value: "intercom-messenger.com",
+    extendedMatching: true,
+    rationale:
+      "Intercom messenger domain used by Claude support widget; Ding asked to add it to AI from the Claude routing list tweet",
+  },
+  {
+    target: "ai",
+    kind: "DOMAIN",
+    value: "fcmtoken.googleapis.com",
+    rationale:
+      "Firebase Cloud Messaging token endpoint used by Claude; exact host only because googleapis.com is a shared infra root; Ding asked to add it to AI",
+  },
+  {
+    target: "ai",
+    kind: "DOMAIN-SUFFIX",
+    value: "yoti.com",
+    extendedMatching: true,
+    rationale:
+      "Yoti KYC identity verification used by Claude; Ding asked to add it to AI from the Claude routing list tweet",
+  },
 
   // Google Gemini / AI Studio / NotebookLM / DeepMind / Antigravity / Jules / Opal
   {
