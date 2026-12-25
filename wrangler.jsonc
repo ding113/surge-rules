@@ -34,7 +34,7 @@
     "GH_REPO": "ding113/surge-rules",
     "GH_WORKFLOW": "release.yml",
     "GH_REF": "main",
-    "RELEASE_TAG": "release-20261225-2117"
+    "RELEASE_TAG": "release-20261225-2158"
   },
   "observability": {
     "enabled": true
