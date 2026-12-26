@@ -1,7 +1,7 @@
-# surge-rules (`release-20261226-0217`)
+# surge-rules (`release-20261226-0317`)
 
-- 最新更新（北京时间）：`2026-12-26 10:17`
-- 构建时间（UTC）：`2026-12-26T02:17:47Z`
+- 最新更新（北京时间）：`2026-12-26 11:17`
+- 构建时间（UTC）：`2026-12-26T03:17:48Z`
 - 源码提交：[`ee9be82`](https://github.com/ding113/surge-rules/commit/ee9be823384642443b7a5ea13175d5b4b7f843fd)
 - 最新 Release：[https://github.com/ding113/surge-rules/releases/latest](https://github.com/ding113/surge-rules/releases/latest)
 - Cloudflare 镜像：[https://rule-set.ygxz.de](https://rule-set.ygxz.de)
@@ -12,17 +12,17 @@
 
 | 文件 | 规模 | 大小 | SHA-256 |
 | :--- | :--- | ---: | :--- |
-| [`Country.mmdb`](https://rule-set.ygxz.de/Country.mmdb) | IPv4 17685577 / IPv6 23707234 段 | 278.99 MiB | `a655caa4e7724e3cc18849ec7164497ace1f36a77ef081d311d898dd4157d67b` |
-| [`Country-only.mmdb`](https://rule-set.ygxz.de/Country-only.mmdb) | 853568 节点 | 4.90 MiB | `c33b91d8423483cf09f2baa73160f892eca59983e34dddeb387f3127a702293b` |
-| [`Country-cn.mmdb`](https://rule-set.ygxz.de/Country-cn.mmdb) | IPv4 824084 / IPv6 803158 段 | 6.75 MiB | `aa530a33a9ef6f4aca97c57c9bbca6e7ba604ec4319f8d53d77d79751676a68a` |
-| [`ASN.mmdb`](https://rule-set.ygxz.de/ASN.mmdb) | 1563281 节点 | 13.03 MiB | `f5299705423ba11bb2379f1823be618e5b3e3608266884fa34f689fa2db1e110` |
+| [`Country.mmdb`](https://rule-set.ygxz.de/Country.mmdb) | IPv4 17735817 / IPv6 23758948 段 | 279.34 MiB | `1708dad0037c5719b713ed3333ba54d2db16ccaa0226182994d0b6fa7e0650e6` |
+| [`Country-only.mmdb`](https://rule-set.ygxz.de/Country-only.mmdb) | 853493 节点 | 4.90 MiB | `e49a57e3d6e2ba04800e763a25bc665500f7b6e102214a16aeb348cd05ec5028` |
+| [`Country-cn.mmdb`](https://rule-set.ygxz.de/Country-cn.mmdb) | IPv4 838147 / IPv6 817708 段 | 6.84 MiB | `aeb42755c9671da2f5802317a4a29bbfc347ada4f722b64b59af9bed51a80c0b` |
+| [`ASN.mmdb`](https://rule-set.ygxz.de/ASN.mmdb) | 1563447 节点 | 13.03 MiB | `be507f3636bc6a3b5eb01f884175842c4a86d8857ac0f8331d09c683e10b1456` |
 
 ## 去广告与隐私（287/287 源）
 
 | 文件 | 规模 | 大小 | SHA-256 |
 | :--- | :--- | ---: | :--- |
 | [`Adblock.sgmodule`](https://rule-set.ygxz.de/Adblock.sgmodule) | 652 脚本 / 1832 MITM | 698.44 KiB | `b306a7357f0b95dce6f59f02403fcb2b71944c0b905f867d44ca991f32628e1b` |
-| [`Adblock.list`](https://rule-set.ygxz.de/Adblock.list) | 3437852 条 | 99.68 MiB | `c882cc9841a68c219d0bb4619e5d2212b06d69d0a45cdd1db78c98124f078e3c` |
+| [`Adblock.list`](https://rule-set.ygxz.de/Adblock.list) | 3437903 条 | 99.68 MiB | `755192c778ffa40aca9e02f938db3f613d690c6c4254ac894de1787b437eef2e` |
 | [`Privacy.list`](https://rule-set.ygxz.de/Privacy.list) | 456017 条 | 18.23 MiB | `50a5b6b2a144480682a2735fd291b952c66b6c256d2815237957145055645daa` |
 
 ## 分流规则（299/299 源）
@@ -30,7 +30,7 @@
 | 文件 | 规模 | 大小 | SHA-256 |
 | :--- | :--- | ---: | :--- |
 | [`Direct.list`](https://rule-set.ygxz.de/Direct.list) | 128555 条 | 3.36 MiB | `20ae79274273000c2e3904d12dfa5c1f12c2a48c0a29942a4c5d5529c97ae05d` |
-| [`AI.list`](https://rule-set.ygxz.de/AI.list) | 1714 条 | 59.27 KiB | `edbf9814ce0e30bb21c699a4cfedff75d749d025c58e559a326b3b58e8fe9773` |
+| [`AI.list`](https://rule-set.ygxz.de/AI.list) | 1714 条 | 59.25 KiB | `3975e2ab6d9e18c625349b6fbcddb1ddfb4dc30f73ea565ed8edba052efe4fef` |
 | [`Payment.list`](https://rule-set.ygxz.de/Payment.list) | 8338 条 | 241.78 KiB | `a36088142a491cefe1456b3a0cac28112feb45d1107fd373a1b0ae3617ea2775` |
 | [`Telemetry.list`](https://rule-set.ygxz.de/Telemetry.list) | 1804 条 | 48.14 KiB | `ee0a2d639ae7914ea008fb3c3cef43530d57018f8cfb7af5088f250143ff9bcf` |
-| [`Proxy.list`](https://rule-set.ygxz.de/Proxy.list) | 1472724 条 | 44.16 MiB | `4494db932b3b8aac8b537ed725ff8164702c606f076652bbfa412296e0e374b7` |
+| [`Proxy.list`](https://rule-set.ygxz.de/Proxy.list) | 1472724 条 | 44.16 MiB | `898126a9535605f8ff3443ac91fd2a8fd8deecf922a083b228eb2a46d31f6a72` |
